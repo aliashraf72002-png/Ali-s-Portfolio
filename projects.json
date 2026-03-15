@@ -1,0 +1,38 @@
+[
+  {
+    "id": "1773365545816",
+    "title": "Automated Affiliate Content Generator",
+    "description": "An automated system that scrapes products from AliExpress and generates content for publication on Google Blogger. The system collects product links, affiliate links, and relevant keywords, then uses AI to create ready-to-publish articles based on the products and keywords. This automation streamlines content management, boosts affiliate sales opportunities, and saves significant time and effort compared to manual work.\r\n",
+    "label": "AI-Powered Affiliate Marketing Automation",
+    "color": "#3f5855",
+    "mediaPath": "/uploads/1773365545809-Gemini_Generated_Image_xtm055xtm055xtm0.png",
+    "createdAt": "2026-03-13T01:32:25.816Z"
+  },
+  {
+    "id": "1773365161950",
+    "title": "Computer Store AI Chatbot",
+    "description": "Developed an AI-powered chatbot for a computer hardware store that sells CPUs, GPUs, and full PC builds. The chatbot handles all customer inquiries, including installment plan calculations, and provides real-time pricing information. Once a customer places an order, the chatbot automatically records the order in Google Sheets and sends a confirmation to the customer. This system improved customer experience, streamlined order management, and reduced manual workload for the store staff.\r\nvideo : https://www.linkedin.com/posts/ali-ashraf-00233921a_automation-n8n-telegrambot-activity-7379135950704177152-2J-4\r\n",
+    "label": "AI Chatbot for Sales & Customer Support",
+    "color": "#3f5855",
+    "mediaPath": "/uploads/1773365161943-Gemini_Generated_Image_awxzxbawxzxbawxz.png",
+    "createdAt": "2026-03-13T01:26:01.950Z"
+  },
+  {
+    "id": "1773364782438",
+    "title": "AI Multilingual Video Processing Pipeline",
+    "description": "An automation system designed to process large volumes of video content automatically. The workflow begins by reading video links stored in Google Sheets, then downloading each video from Google Drive. The video is analyzed to extract the full transcript in English, which is then translated into multiple languages. After translation, audio versions are generated for each language using ElevenLabs. The generated audio files are automatically stored in organized folders for each video in Google Drive to keep the content structured by category. Finally, the system writes back the generated audio links into Google Sheets next to the original video link. This workflow was used to process more than a thousand videos, saving significant time and effort while reducing operational costs compared to manual processing.",
+    "label": "AI Automation for Video Analysis & Localization",
+    "color": "#f5ab00",
+    "mediaPath": "/uploads/1773364782432-Gemini_Generated_Image_yygj9qyygj9qyygj.png",
+    "createdAt": "2026-03-13T01:19:42.438Z"
+  },
+  {
+    "id": "1773364234766",
+    "title": "Smart Restaurant Feedback Automation",
+    "description": "An automated system for analyzing restaurant customer feedback that classifies reviews as positive, negative, mixed, or irrelevant. When feedback is negative or mixed, the system automatically sends an apology message to the customer and instantly notifies the restaurant owner to address the issue quickly. For positive feedback, the system encourages customers to support the restaurant by following its social media pages and leaving a review on Google Maps. It also identifies the source of the issue, such as delivery, food quality, the chef, or customer service. This system helped the restaurant maintain service quality, respond to customer complaints faster, improve its reputation, and increase positive reviews.",
+    "label": "AI-Powered Customer Feedback Management System",
+    "color": "#eaddcd",
+    "mediaPath": "/uploads/1773364234759-Gemini_Generated_Image_j65gklj65gklj65g.png",
+    "createdAt": "2026-03-13T01:10:34.766Z"
+  }
+]

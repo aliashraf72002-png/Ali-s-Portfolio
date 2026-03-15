@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Project Details - Ali Ashraf</title>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@700&family=Inter:ital,wght@0,400;0,500;0,700;0,800;0,900;1,700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="styles.css">
+    <style>
+        .project-details-container {
+            max-width: 900px;
+            margin: 0 auto;
+            border-radius: 20px;
+            overflow: hidden;
+            background: white;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.08);
+            border: 1px solid #eaeaea;
+        }
+        .pd-image {
+            width: 100%;
+            height: auto;
+            max-height: 550px;
+            object-fit: cover;
+            display: block;
+        }
+        .pd-content {
+            padding: 60px;
+        }
+        .pd-title {
+            font-size: 3rem;
+            font-weight: 900;
+            color: var(--text-main);
+            margin-bottom: 20px;
+            letter-spacing: -1px;
+        }
+        .pd-label {
+            display: inline-block;
+            background: var(--bg);
+            color: var(--text-main);
+            padding: 8px 20px;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 700;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            margin-bottom: 20px;
+            border: 2px solid var(--border);
+        }
+        .pd-desc {
+            font-size: 1.15rem;
+            line-height: 1.8;
+            color: #444;
+            white-space: pre-wrap;
+        }
+        .back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 700;
+            font-size: 1.1rem;
+            transition: color 0.3s;
+            padding: 10px 20px;
+            border-radius: 50px;
+            background: white;
+            border: 2px solid var(--border);
+        }
+        .back-btn:hover {
+            color: #f5ab00;
+            border-color: #f5ab00;
+        }
+    </style>
+</head>
+<body>
+    <div class="page-frame">
+        <div class="inner-card" style="padding: 40px 60px; min-height: 90vh;">
+            <!-- ===== NAV ===== -->
+            <nav class="nav" style="margin-bottom: 60px; padding: 0;">
+                <div class="nav-logo">Ali</div>
+                <ul class="nav-links">
+                    <li><a href="index.html#home" class="nav-link">HOME</a></li>
+                    <li><a href="index.html#portfolio" class="nav-link">PROJECTS</a></li>
+                </ul>
+                <div class="nav-contact">
+                    <span class="nav-phone">+20 (106) 159 7983</span>
+                    <a href="https://wa.me/201061597983" target="_blank" class="nav-phone-icon">
+                        <i class="fa-solid fa-phone"></i>
+                    </a>
+                </div>
+            </nav>
+
+            <a href="index.html#portfolio" class="back-btn"><i class="fa-solid fa-arrow-left"></i> Back to Projects</a>
+
+            <div id="project-content" class="project-details-container">
+                <div style="padding: 150px; text-align: center; font-size: 1.2rem; color: #666;">Loading project details...</div>
+            </div>
+            
+            <!-- Footer -->
+            <div class="page-footer" style="margin-top: 80px;">
+                <p>© 2026 Ali Ashraf · All Rights Reserved</p>
+            </div>
+        </div>
+    </div>
+    <script src="project-details.js"></script>
+</body>
+</html>

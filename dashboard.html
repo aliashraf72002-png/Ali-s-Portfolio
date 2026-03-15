@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ali Ashraf - Dashboard</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #f5ab00;
+            --primary-dark: #e8a900;
+            --bg: #f4f6fa;
+            --text-main: #0d1b1c;
+            --border: #e0e0e0;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Inter', sans-serif;
+        }
+
+        body {
+            background-color: var(--bg);
+            color: var(--text-main);
+            padding: 40px;
+        }
+
+        .dashboard-container {
+            max-width: 1000px;
+            margin: 0 auto;
+            background: white;
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.05);
+        }
+
+        .header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 2px solid var(--border);
+            padding-bottom: 20px;
+            margin-bottom: 30px;
+        }
+
+        .header h1 {
+            font-size: 1.8rem;
+            font-weight: 800;
+        }
+
+        .header a {
+            color: var(--text-main);
+            text-decoration: none;
+            font-weight: 600;
+        }
+
+        /* Form */
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            font-size: 0.95rem;
+        }
+
+        input[type="text"], input[type="file"], textarea, select {
+            width: 100%;
+            padding: 12px 16px;
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            font-size: 1rem;
+            outline: none;
+            transition: border-color 0.3s;
+        }
+
+        input[type="text"]:focus, textarea:focus, select:focus {
+            border-color: var(--primary);
+        }
+
+        textarea {
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .btn {
+            background: var(--primary);
+            color: white;
+            border: none;
+            padding: 14px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .btn:hover {
+            background: var(--primary-dark);
+            box-shadow: 0 5px 15px rgba(245, 171, 0, 0.3);
+        }
+
+        /* Projects List */
+        .projects-section {
+            margin-top: 50px;
+        }
+
+        .projects-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .project-card {
+            border: 1px solid var(--border);
+            border-radius: 12px;
+            padding: 20px;
+            position: relative;
+        }
+
+        .project-img {
+            width: 100%;
+            height: 160px;
+            object-fit: cover;
+            border-radius: 8px;
+            margin-bottom: 12px;
+            background: #eee;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #888;
+        }
+
+        .project-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .project-desc {
+            font-size: 0.9rem;
+            color: #666;
+            margin-bottom: 16px;
+        }
+
+        .btn-delete {
+            background: #ff4757;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            flex: 1;
+        }
+
+        .btn-delete:hover {
+            background: #ff6b81;
+        }
+
+        .btn-edit {
+            background: #f5ab00;
+            color: white;
+            border: none;
+            padding: 8px 16px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: background 0.3s;
+            flex: 1;
+        }
+
+        .btn-edit:hover {
+            background: #e8a900;
+        }
+
+        .drag-handle {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            font-size: 1.4rem;
+            color: #aaa;
+            cursor: grab;
+            user-select: none;
+            line-height: 1;
+        }
+
+        .project-card.dragging {
+            opacity: 0.4;
+            transform: scale(0.97);
+        }
+
+        .project-card.drag-over {
+            border: 2px dashed #f5ab00;
+            background: #fffbf0;
+        }
+
+        .btn-cancel-edit {
+            background: transparent;
+            color: #888;
+            border: 1.5px solid #ccc;
+            padding: 14px 24px;
+            font-size: 1rem;
+            font-weight: 700;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            margin-left: 10px;
+        }
+
+        .btn-cancel-edit:hover {
+            border-color: #ff4757;
+            color: #ff4757;
+        }
+
+        .toast {
+            position: fixed;
+            bottom: 20px;
+            right: 20px;
+            background: #2ed573;
+            color: white;
+            padding: 16px 24px;
+            border-radius: 8px;
+            font-weight: 600;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+            transform: translateY(100px);
+            opacity: 0;
+            transition: all 0.3s;
+        }
+
+        .toast.show {
+            transform: translateY(0);
+            opacity: 1;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="dashboard-container">
+        <div class="header">
+            <h1>Projects Dashboard</h1>
+            <a href="index.html" target="_blank">View Live Site <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+        </div>
+
+        <form id="addProjectForm">
+            <h2 id="formTitle" style="margin-bottom: 20px;">Add New Project</h2>
+            
+            <div class="form-group">
+                <label for="title">Project Title</label>
+                <input type="text" id="title" required placeholder="e.g. AI Support Agent">
+            </div>
+
+            <div class="form-group">
+                <label for="label">Project Label/Category</label>
+                <input type="text" id="label" required placeholder="e.g. AI AGENT">
+            </div>
+
+            <div class="form-group">
+                <label for="description">Short Description</label>
+                <textarea id="description" required placeholder="e.g. Automated customer logic using n8n and OpenAI..."></textarea>
+            </div>
+
+            <div class="form-group">
+                <label for="media">Image or Video (Optional)</label>
+                <input type="file" id="media" accept="image/*,video/*">
+            </div>
+
+            <div class="form-group">
+                <label for="color">Card Fallback Color (If no image)</label>
+                <select id="color">
+                    <option value="#3f5855">Teal (#3f5855)</option>
+                    <option value="#eaddcd">Beige (#eaddcd)</option>
+                    <option value="#111111">Black (#111111)</option>
+                    <option value="#f5ab00">Amber (#f5ab00)</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn" id="submitBtn">Add Project</button>
+            <button type="button" class="btn-cancel-edit" id="cancelEditBtn" onclick="cancelEdit()" style="display:none;">Cancel</button>
+        </form>
+
+        <div class="projects-section">
+            <h2 style="margin-bottom: 20px;">Manage Existing Projects</h2>
+            <div class="projects-grid" id="projectsGrid">
+                <!-- Projects will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <div class="toast" id="toast">Project Added Successfully!</div>
+
+    <script src="dashboard.js"></script>
+</body>
+</html>
